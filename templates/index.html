@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Well Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <aside class="sidebar">
+            <div class="panel">
+                <h1>Well Dashboard</h1>
+                <p class="panel-text">
+                    Explore well measurements, compare time steps, and view an interpolated surface inside the project border.
+                </p>
+            </div>
+
+            <div class="panel">
+                <label for="parameterSelect">Parameter</label>
+                <select id="parameterSelect"></select>
+
+                <label for="timeSelect">Time</label>
+                <select id="timeSelect"></select>
+
+                <label for="resolutionSlider">Interpolation resolution</label>
+                <input id="resolutionSlider" type="range" min="40" max="200" step="10" value="100">
+                <p id="resolutionValue" class="muted">100</p>
+
+                <label for="powerSlider">IDW power</label>
+                <input id="powerSlider" type="range" min="1" max="5" step="0.25" value="2">
+                <p id="powerValue" class="muted">2.00</p>
+
+                <button id="refreshButton" type="button">Update Map</button>
+                <p id="selectionInfo" class="muted"></p>
+            </div>
+
+            <div class="panel">
+                <h2>Legend</h2>
+                <div id="legend" class="legend is-empty">
+                    <div class="legend-gradient"></div>
+                    <div class="legend-labels">
+                        <span id="legendMin">-</span>
+                        <span id="legendMax">-</span>
+                    </div>
+                </div>
+                <p class="muted">
+                    The surface uses simple IDW interpolation. The well markers use the same color scale.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h2>Messages</h2>
+                <div id="messageBox" class="message-box">Loading dashboard data...</div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <section class="map-panel panel">
+                <div id="map"></div>
+            </section>
+
+            <section class="chart-panel panel">
+                <div class="chart-header">
+                    <div>
+                        <h2>Change Over Time</h2>
+                        <p id="chartTitle" class="muted">Average of all wells</p>
+                    </div>
+                    <button id="resetSeriesButton" type="button">Show Overall Average</button>
+                </div>
+                <canvas id="timeseriesChart"></canvas>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
